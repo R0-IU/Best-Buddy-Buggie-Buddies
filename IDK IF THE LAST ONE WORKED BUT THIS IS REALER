@@ -1,0 +1,59 @@
+
+
+int ENA = 3;
+int ENB = 5;
+
+int IN1 = 8;
+int IN2 = 9; 
+int IN3 = 12;
+int IN4 = 13; 
+
+int IRR = 10;
+int IRL = 11;
+
+
+
+void setup() {
+
+//sets our pins to output
+  pinMode(ENA, OUTPUT);
+  pinMode(ENB, OUTPUT);
+
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+  pinMode(IRR, INPUT);
+  pinMode(IRL, INPUT);
+
+}
+
+void loop() {
+//sets the speed of the motor to the MAX
+  analogWrite(ENA, 10); //to be changed
+  analogWrite(ENB, 10);
+
+//gets both motors in the forward moving position
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+
+  digitalRead(IRR);
+
+  digitalRead(IRL);
+  //turn right
+  bool rightdec = (digitalRead(IRR) == LOW);
+  bool leftdec = (digitalRead(IRL) == LOW);
+// maybe to be changed
+
+if rightdec && !leftdec analogWrite (ENA, 5)
+if rightdec && !leftdec analogWrite (ENB, 20)
+// tbc right turb
+if leftdec && !rightdec analogWrite (ENA, 5)
+if leftdec && !rightdec analogWrite (ENB, 20)
+
+
+
+
+}
