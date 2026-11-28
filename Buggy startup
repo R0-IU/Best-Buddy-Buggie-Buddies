@@ -11,6 +11,8 @@ int IN4 = 13;
 int IRR = 10;
 int IRL = 11;
 
+
+
 void setup() {
 
 //sets our pins to output
@@ -27,8 +29,8 @@ void setup() {
 }
 
 void loop() {
-//sets the speed of the motor to the MAXXXXX
-  analogWrite(ENA, 10);
+//sets the speed of the motor to the MAX
+  analogWrite(ENA, 10); //to be changed
   analogWrite(ENB, 10);
 
 //gets both motors in the forward moving position
@@ -37,7 +39,21 @@ void loop() {
   digitalWrite(IN3, LOW);
   digitalWrite(IN4, HIGH);
 
-digitalRead(IRR);
-digitalRead(IRL);
+  digitalRead(IRR);
+
+  digitalRead(IRL);
+  //turn right
+  bool rightdec = (digitalRead(IRR) == LOW);
+  bool leftdec = (digitalRead(IRL) == LOW);
+// maybe to be changed
+
+if rightdec && !leftdec analogWrite (ENA, 5)
+if rightdec && !leftdec analogWrite (ENB, 20)
+// tbc right turb
+if leftdec && !rightdec analogWrite (ENA, 5)
+if leftdec && !rightdec analogWrite (ENB, 20)
+
+
+
 
 }
